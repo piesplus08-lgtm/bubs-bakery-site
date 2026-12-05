@@ -13,8 +13,8 @@
 const DEFAULT_ORDERS_MODE = "auto"
 
 const PACKS: Record<number, { name: string; cents: number }> = {
-  6: { name: "Frozen 6-pack (unfried, Saturday pickup)", cents: 3000 },
-  12: { name: "Frozen 12-pack (unfried, Saturday pickup)", cents: 5500 },
+  6: { name: "Frozen 6-pack (frozen, Saturday pickup at Carroll County Fairgrounds)", cents: 3000 },
+  12: { name: "Frozen 12-pack (frozen, Saturday pickup at Carroll County Fairgrounds)", cents: 5500 },
 }
 const FLAVORS = ["Apple", "Cherry", "Peach", "Raspberry"]
 const ORDERS_OPEN_DAYS_BEFORE = 7
