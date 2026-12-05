@@ -29,3 +29,5 @@ Set the Netlify environment variable `ORDERS_MODE`, then trigger a deploy:
 - `paused`: no online orders.
 
 Prices are set in the function (6-pack $30, 12-pack $55), not in the page.
+
+After any change to environment variables, a new deploy is needed. Pushing a commit to `main` starts one automatically.
