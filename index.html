@@ -155,6 +155,23 @@ footer .fine{grid-column:1/-1;font-size:14px;color:#a9b6cf;border-top:1px solid 
 .deals .packs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pack .tagline{display:inline-block;background:var(--navy);color:var(--gold);font-weight:800;font-size:14px;border-radius:999px;padding:3px 10px;margin-top:8px}
 .pack p{margin:8px 0 0;font-size:15px;color:#33456a}
+.picker{background:#fff;color:#132b52;border-radius:20px;padding:22px;margin:20px 0;border-top:10px solid var(--gold)}
+.picker h3{margin:0 0 4px}
+.picker .left{font-weight:800;margin:0 0 14px}
+.flv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.flv>div{border:2px solid #d9e0ec;border-radius:16px;padding:12px;text-align:center}
+.flv>div.has{border-color:#1B3A6B;background:#fff7e6}
+.flv b{display:block;font:700 20px "Josefin Sans",sans-serif}
+.flv small{color:#4a5b78;font-size:14px}
+.step{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.step button{width:44px;height:44px;border-radius:50%;border:2px solid #1B3A6B;background:#fff;color:#1B3A6B;font:800 22px Nunito,sans-serif;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{font:800 24px Nunito,sans-serif;min-width:1.5em;font-variant-numeric:tabular-nums}
+.picker .btn[disabled]{opacity:.5;cursor:not-allowed}
+.picker .btn.ghost{color:#1B3A6B;border-color:#1B3A6B}
+.picker .err{color:#b3261e;font-weight:700;margin:12px 0 0}
+.picker .small{font-size:14px;color:#4a5b78;margin:10px 0 0}
+@media (max-width:600px){.flv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .cook>div{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:20px}
 .cook h3{display:flex;align-items:center;gap:10px}
@@ -277,10 +294,18 @@ footer .fine{grid-column:1/-1;font-size:14px;color:#a9b6cf;border-top:1px solid 
     <div class="state" id="ostate"></div>
     <div class="packs">
       <div class="pack"><div class="n">Pie + Shake</div><div class="p">$10</div><p>Any sweet fried pie with a 16 oz vanilla or chocolate shake. Order at the stand.</p></div>
-      <div class="pack"><div class="n">6-pack</div><div class="p">Frozen · $30</div><span class="tagline">Unfried · Saturday pickup</span><p>Apple, Cherry, Peach and Raspberry. Pick your flavors at checkout.</p><a class="btn" id="b6" href="#deals">Order a 6-pack</a></div>
-      <div class="pack"><div class="n">12-pack</div><div class="p">Frozen · $55</div><span class="tagline">Unfried · Saturday pickup</span><p>Apple, Cherry, Peach and Raspberry. Pick your flavors at checkout.</p><a class="btn" id="b12" href="#deals">Order a 12-pack</a></div>
+      <div class="pack"><div class="n">6-pack</div><div class="p">Frozen · $30</div><span class="tagline">Unfried · Saturday pickup</span><p>Mix and match Apple, Cherry, Peach and Raspberry.</p><button class="btn" type="button" id="b6" data-size="6">Order a 6-pack</button></div>
+      <div class="pack"><div class="n">12-pack</div><div class="p">Frozen · $55</div><span class="tagline">Unfried · Saturday pickup</span><p>Mix and match Apple, Cherry, Peach and Raspberry.</p><button class="btn" type="button" id="b12" data-size="12">Order a 12-pack</button></div>
     </div>
     <p>6-packs and 12-packs are only sold frozen and unfried, and can only be picked up at our stand on Saturday of the fair. Every pie is stamped with its letter (A, C, P or R) so you know which is which. <a href="#cook" style="color:var(--gold);font-weight:800">How to cook them</a></p>
+    <div class="picker hidden" id="picker" role="region" aria-labelledby="pkT">
+      <h3 id="pkT">Build your pack</h3>
+      <p class="left" id="pkLeft" aria-live="polite"></p>
+      <div class="flv" id="flv"></div>
+      <p class="err" id="pkErr" role="alert"></p>
+      <div class="cta"><button class="btn" type="button" id="pkGo" disabled>Continue to checkout</button><button class="btn ghost" type="button" id="pkX">Cancel</button></div>
+      <p class="small">You'll pay securely through Square. Pickup is Saturday of the fair at our stand.</p>
+    </div>
   </div>
 </section>
 
@@ -479,9 +504,8 @@ footer .fine{grid-column:1/-1;font-size:14px;color:#a9b6cf;border-top:1px solid 
    To add a photo, put the image file next to this page and set photo:"filename.jpg". */
 const CONFIG={
   fairOpensHour:8,          /* countdown counts down to this time on Tuesday (fair time) */
-  ordersOpenDaysBefore:7,   /* online frozen-pack orders open this many days before the fair */
-  square6:"",               /* Square checkout link for the 6-pack */
-  square12:""               /* Square checkout link for the 12-pack */
+  ordersOpenDaysBefore:7,   /* online frozen-pack orders open this many days before the fair (also change it in netlify/functions/checkout.mts) */
+  onlineOrders:true         /* set to false to turn off the online frozen-pack ordering */
 };
 /* Flavors of the Day: two specials each day. Change these any year. */
 const FOTD=[["Tuesday","S'mores"],["Wednesday","Reese's · Lemon Blueberry"],["Thursday","Strawberry Cheesecake"],["Friday","Nutella Brownie · Berry Medley"],["Saturday","Pecan · Apricot"]];
@@ -568,14 +592,35 @@ const setOrders=()=>{
     closed:["Online ordering is closed",`You can still try! Stop by the Bubs Bakery window under the grandstand or call (815) 499-5259. If we have frozen packs left, you can buy one right there.`]
   }[s];
   st.innerHTML=`<h3>${esc(msg[0])}</h3><p>${esc(msg[1])}</p>`;
-  [["b6",CONFIG.square6],["b12",CONFIG.square12]].forEach(([id,url])=>{
-    const b=$(id),live=s==="open"&&/^https:\/\//.test(url);
-    b.href=live?url:"#deals";b.setAttribute("aria-disabled",String(!live));
-    b.textContent=live?b.dataset.l:(s==="open"?"Order link coming soon":s==="soon"?"Opens "+fmt(oOpen,{month:"short",day:"numeric"}):"Online orders closed");
+  ["b6","b12"].forEach(id=>{
+    const btn=$(id),live=s==="open"&&CONFIG.onlineOrders;
+    btn.disabled=!live;btn.setAttribute("aria-disabled",String(!live));
+    btn.textContent=live?`Order a ${btn.dataset.size}-pack`:(s==="soon"?"Opens "+fmt(oOpen,{month:"short",day:"numeric"}):"Online orders closed");
   });
+  if(location.hash==="#order-thanks")st.innerHTML=`<h3>Thank you! Your order is in.</h3><p>Square will email your receipt. Pick up your frozen pies at the Bubs Bakery window under the grandstand on Saturday of the fair.</p>`;
 };
-$("b6").dataset.l="Order a 6-pack";$("b12").dataset.l="Order a 12-pack";
-document.querySelectorAll(".pack .btn").forEach(b=>b.addEventListener("click",e=>{if(b.getAttribute("aria-disabled")==="true")e.preventDefault()}));
+const FL=[["Apple","A"],["Cherry","C"],["Peach","P"],["Raspberry","R"]];
+let size=6,cnt={};
+const drawPicker=()=>{
+  const used=Object.values(cnt).reduce((a,b)=>a+b,0),left=size-used;
+  $("pkT").textContent=`Build your ${size}-pack`;
+  $("pkLeft").textContent=left?`Pick ${size} pies: ${left} to go`:`All ${size} picked. Ready to check out!`;
+  $("flv").innerHTML=FL.map(([f,l])=>`<div class="${cnt[f]?"has":""}"><b>${f}</b><small>Stamped ${l}</small><div class="step"><button type="button" data-f="${f}" data-d="-1" aria-label="One less ${f}" ${cnt[f]?"":"disabled"}>−</button><output aria-label="${f} pies">${cnt[f]||0}</output><button type="button" data-f="${f}" data-d="1" aria-label="One more ${f}" ${left?"":"disabled"}>+</button></div></div>`).join("");
+  const go=$("pkGo");go.disabled=left!==0;go.textContent=`Continue to checkout · $${size===6?30:55}`;
+};
+$("flv").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b||b.disabled)return;const f=b.dataset.f;cnt[f]=Math.max(0,(cnt[f]||0)+ +b.dataset.d);$("pkErr").textContent="";drawPicker();const nb=$("flv").querySelector(`button[data-f="${f}"][data-d="${b.dataset.d}"]`);if(nb&&!nb.disabled)nb.focus()});
+["b6","b12"].forEach(id=>$(id).addEventListener("click",()=>{if($(id).disabled)return;size=+$(id).dataset.size;cnt={};$("pkErr").textContent="";drawPicker();$("picker").classList.remove("hidden");$("picker").scrollIntoView({behavior:"smooth",block:"center"})}));
+$("pkX").addEventListener("click",()=>$("picker").classList.add("hidden"));
+$("pkGo").addEventListener("click",async()=>{
+  const go=$("pkGo");go.disabled=true;go.textContent="Opening secure checkout…";
+  try{
+    const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({size,flavors:cnt})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&typeof d.url==="string"&&/^https:\/\//.test(d.url)){location.href=d.url;return}
+    $("pkErr").textContent=(typeof d.error==="string"?d.error:"Something went wrong.")+" Please try again, or call (815) 499-5259.";
+  }catch(err){$("pkErr").textContent="We couldn't reach checkout. Please try again, or call (815) 499-5259."}
+  drawPicker();
+});
 setOrders();addEventListener("hashchange",setOrders);
 
 /* map trees */
