@@ -580,22 +580,25 @@ if(tick()){const timer=setInterval(()=>{if(!tick())clearInterval(timer)},1000)}
 const orderState=()=>{
   const h=location.hash;
   if(h==="#preview-open")return"open";if(h==="#preview-closed")return"closed";if(h==="#preview-soon")return"soon";
+  if(serverState)return serverState;
   const n=new Date();
   if(n<oOpen)return"soon";if(n<=oClose)return"open";return"closed";
 };
+let serverState=null;
 const setOrders=()=>{
   const s=orderState(),st=$("ostate");
   const close=fmt(oClose,{weekday:"long",month:"long",day:"numeric"});
   const msg={
     soon:["Frozen pack orders open "+fmt(oOpen,{month:"long",day:"numeric"}),`Online ordering opens one week before the fair, on ${fmt(oOpen,{weekday:"long",month:"long",day:"numeric"})}, and closes ${close} at midnight. Pickup is Saturday at our stand.`],
     open:["Frozen pack ordering is open!",`Order and pay online by ${close} at midnight. Pickup is Saturday at our stand.`],
+    paused:["Online ordering is paused","Online frozen-pack orders are on pause right now. Check back soon, follow us on Facebook, or call (815) 499-5259."],
     closed:["Online ordering is closed",`You can still try! Stop by the Bubs Bakery window under the grandstand or call (815) 499-5259. If we have frozen packs left, you can buy one right there.`]
   }[s];
   st.innerHTML=`<h3>${esc(msg[0])}</h3><p>${esc(msg[1])}</p>`;
   ["b6","b12"].forEach(id=>{
     const btn=$(id),live=s==="open"&&CONFIG.onlineOrders;
     btn.disabled=!live;btn.setAttribute("aria-disabled",String(!live));
-    btn.textContent=live?`Order a ${btn.dataset.size}-pack`:(s==="soon"?"Opens "+fmt(oOpen,{month:"short",day:"numeric"}):"Online orders closed");
+    btn.textContent=live?`Order a ${btn.dataset.size}-pack`:(s==="soon"?"Opens "+fmt(oOpen,{month:"short",day:"numeric"}):s==="paused"?"Orders paused":"Online orders closed");
   });
   if(location.hash==="#order-thanks")st.innerHTML=`<h3>Thank you! Your order is in.</h3><p>Square will email your receipt. Pick up your frozen pies at the Bubs Bakery window under the grandstand on Saturday of the fair.</p>`;
 };
@@ -622,6 +625,7 @@ $("pkGo").addEventListener("click",async()=>{
   drawPicker();
 });
 setOrders();addEventListener("hashchange",setOrders);
+fetch("/api/checkout",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&["open","soon","closed","paused"].includes(d.state)){serverState=d.state;setOrders();if(d.state!=="open")$("picker").classList.add("hidden")}}).catch(()=>{});
 
 /* map trees */
 const T=[[100,160],[100,185],[100,215],[100,245],[100,275],[100,330],[100,360],[100,390],[100,420],[100,450],[100,480],[100,510],[128,500],[160,505],[195,500],[230,500],[265,510],[300,500],[335,512],[370,505],[420,500],[455,512],[490,500],[525,512],[560,505],[700,160],[700,190],[700,225],[700,290],[700,330],[700,370],[700,410],[700,450],[150,395],[180,420],[205,440],[170,470],[215,470],[690,525],[250,265],[420,215],[300,213],[540,275],[568,288]];

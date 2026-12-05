@@ -2,7 +2,15 @@
 // Needs two environment variables in Netlify (Functions scope):
 //   SQUARE_ACCESS_TOKEN  Square production access token (mark as secret)
 //   SQUARE_LOCATION_ID   the Bubs Bakery Square location
-// Optional: SQUARE_ENV=sandbox for testing, ORDERS_FORCE_OPEN=true to allow orders outside the window.
+// Optional: SQUARE_ENV=sandbox for test payments.
+//
+// Open / pause switch: ORDERS_MODE (Netlify environment variable) or DEFAULT_ORDERS_MODE below.
+//   auto   = open one week before the fair, close Friday night of the fair (default)
+//   open   = take orders now, whatever the date
+//   paused = no online orders, whatever the date
+// The environment variable wins when it is set. Redeploy after changing either one.
+
+const DEFAULT_ORDERS_MODE = "auto"
 
 const PACKS: Record<number, { name: string; cents: number }> = {
   6: { name: "Frozen 6-pack (unfried, Saturday pickup)", cents: 3000 },
@@ -32,7 +40,21 @@ function orderWindow(now: Date) {
 
 const fail = (error: string, status = 400) => Response.json({ error }, { status })
 
+function orderState(now: Date): "open" | "soon" | "closed" | "paused" {
+  const raw = (Netlify.env.get("ORDERS_MODE") || (Netlify.env.get("ORDERS_FORCE_OPEN") === "true" ? "open" : "") || DEFAULT_ORDERS_MODE || "auto")
+    .toString().trim().toLowerCase()
+  if (raw === "open") return "open"
+  if (raw === "paused" || raw === "pause" || raw === "closed") return "paused"
+  const w = orderWindow(now)
+  if (now < w.open) return "soon"
+  if (now > w.close) return "closed"
+  return "open"
+}
+
 export default async (req: Request) => {
+  if (req.method === "GET") {
+    return Response.json({ state: orderState(new Date()) }, { headers: { "Cache-Control": "no-store" } })
+  }
   if (req.method !== "POST") return fail("Use POST.", 405)
 
   let body: any
@@ -57,10 +79,7 @@ export default async (req: Request) => {
   }
   if (total !== size) return fail(`Please pick exactly ${size} pies.`)
 
-  const now = new Date()
-  const w = orderWindow(now)
-  const forceOpen = Netlify.env.get("ORDERS_FORCE_OPEN") === "true"
-  if (!forceOpen && (now < w.open || now > w.close)) return fail("Online ordering isn't open right now.", 403)
+  if (orderState(new Date()) !== "open") return fail("Online ordering isn't open right now.", 403)
 
   const token = Netlify.env.get("SQUARE_ACCESS_TOKEN")
   const locationId = Netlify.env.get("SQUARE_LOCATION_ID")
@@ -109,4 +128,4 @@ export default async (req: Request) => {
   return Response.json({ url })
 }
 
-export const config = { path: "/api/checkout", method: "POST" }
+export const config = { path: "/api/checkout", method: ["GET", "POST"] }

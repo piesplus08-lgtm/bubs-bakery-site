@@ -18,6 +18,14 @@ The flavor picker sends the order to `netlify/functions/checkout.mts`, which cre
 
 - `SQUARE_ACCESS_TOKEN`: Square production access token (mark it secret).
 - `SQUARE_LOCATION_ID`: the Square location that takes the orders.
-- Optional: `SQUARE_ENV=sandbox` for test payments, `ORDERS_FORCE_OPEN=true` to allow orders outside the one-week window.
+- Optional: `SQUARE_ENV=sandbox` for test payments.
+
+### Open or pause online ordering
+
+Set the Netlify environment variable `ORDERS_MODE`, then trigger a deploy:
+
+- `auto` (or not set): opens one week before the fair, closes Friday night of the fair.
+- `open`: take orders now.
+- `paused`: no online orders.
 
 Prices are set in the function (6-pack $30, 12-pack $55), not in the page.
