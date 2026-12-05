@@ -85,7 +85,7 @@ export default async (req: Request) => {
         reference_id: "frozen-pack",
         line_items: [
           {
-            name: pack.name,
+            name: `${pack.name}: ${flavorNote}`,
             quantity: "1",
             note: flavorNote,
             base_price_money: { amount: pack.cents, currency: "USD" },
