@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubs Bakery</title>
+<meta name="description" content="Homemade fried pies, pretzel bites, donut holes and shakes at the Carroll County Fair in Milledgeville, Illinois.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a lively county-fair bakery stand, warm and proud of homemade
+   IDEA the stand's own hot case and bakery case, with treats bobbing in the air like a fair-day sign
+   PICTURE illustrated fried pies, pretzel bites, donut holes and shakes floating and spinning on navy
+   COLOUR Bubs navy #1B3A6B ground, Bubs gold #F9BC5B, golden-brown crust tones; white below
+   TYPE Josefin Sans (matches the logo's lettering) + Nunito
+   LAYOUT laptop: content left, floating scene right; phone: logo, scene, countdown stacked */
+:root{color-scheme:light dark;--navy:#1B3A6B;--navy2:#132b52;--gold:#F9BC5B;--gold2:#e9a63a;--bg:light-dark(#ffffff,#0c1a31);--ink:light-dark(#14284b,#f4ecdc);--soft:light-dark(#f3f6fb,#12264a);--line:light-dark(#d9e0ec,#27406b);--mut:light-dark(#4a5b78,#b9c3d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+h1,h2,h3{font-family:"Josefin Sans",system-ui,sans-serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:24px}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mut);max-width:62ch;margin:0 0 28px}
+nav{position:sticky;top:0;z-index:20;background:var(--navy2);color:#fff;padding:8px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px "Josefin Sans",sans-serif;color:var(--gold);margin-right:auto}
+nav .brand img{width:40px;height:auto}
+nav .links{display:flex;gap:4px 18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 2px;color:#fff}
+nav .links a:hover,nav .links a:focus-visible{color:var(--gold)}
+.hero{background:radial-gradient(120% 90% at 75% 40%,#25508f 0%,var(--navy) 45%,var(--navy2) 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center}
+.hero .logo{width:min(300px,70%);display:block;margin:0 0 14px}
+.hero h1{font-size:clamp(34px,4.6vw,54px);color:#fff}
+.hero h1 b{color:var(--gold);font-weight:700}
+.hero .when{font-size:18px;margin:0 0 20px;color:#dfe7f5}
+.hero .when strong{color:#fff}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:470px}
+.cd div{background:var(--gold);color:var(--navy2);border-radius:14px;padding:10px 4px 8px;text-align:center;box-shadow:0 5px 0 #c8892c}
+.cd b{display:block;font:700 clamp(32px,4.4vw,48px)/1 "Josefin Sans",sans-serif;font-variant-numeric:tabular-nums}
+.cd span{font-weight:800;font-size:14px}
+.cdmsg{font:700 26px "Josefin Sans",sans-serif;color:var(--gold);margin:0}
+.est{font-size:14px;color:#c4d0e6;margin:12px 0 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--gold);background:var(--gold);color:var(--navy2);font-size:17px;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn:hover{filter:brightness(1.06)}
+.btn:focus-visible,input:focus-visible,label.opt:focus-within{outline:3px solid #7fb0ff;outline-offset:2px}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.scene{position:relative;height:clamp(320px,40vw,500px)}
+.fl{position:absolute;animation:bob var(--d,7s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.fl svg{width:100%;height:100%;display:block;animation:spin var(--s,18s) linear infinite;filter:drop-shadow(0 10px 8px rgba(0,0,0,.28))}
+.fl.wob svg{animation:wob var(--s,6s) ease-in-out infinite}
+.fl.rev svg{animation-direction:reverse}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wob{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.spark{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold);opacity:.5}
+.strip{background:var(--gold);color:var(--navy2)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.strip h3{font-size:22px;margin:0 0 4px}
+.strip p{margin:0;font-size:16px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.card .art{width:96px;height:96px;border-radius:16px;background:var(--navy);display:grid;place-items:center;overflow:hidden}
+.card .art svg{width:80px;height:80px;animation:spin 22s linear infinite}
+.card:nth-child(even) .art svg{animation:wob 5s ease-in-out infinite}
+.card .art img{width:100%;height:100%;object-fit:cover}
+.card h3{margin:2px 0 6px;font-size:21px}
+.price{display:inline-block;margin-bottom:6px;white-space:nowrap;background:var(--gold);color:var(--navy2);border-radius:999px;padding:2px 10px;font-size:16px;font-family:Nunito,sans-serif;font-weight:800}
+.card p{margin:0;color:var(--mut);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--bg)}
+.tags span.today{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.sub{margin:44px 0 16px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sub h3{font-size:30px;margin:0}
+.sub p{margin:0;color:var(--mut)}
+.fotd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.fotd div{border-radius:14px;padding:12px;background:var(--bg);border:1px solid var(--line);font-size:15px}
+.fotd div.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fotd b{display:block;font-family:"Josefin Sans",sans-serif;font-size:18px;color:inherit}
+.frozen{background:var(--navy);color:#fff}
+.frozen .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:start}
+.frozen h2{color:#fff}
+.frozen .lede{color:#dfe7f5}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 20px}
+.pack{background:#fff;color:var(--navy2);border-radius:20px;padding:20px;border-top:10px solid var(--gold)}
+.pack .n{font:700 46px/1 "Josefin Sans",sans-serif}
+.pack .p{font-weight:800;font-size:22px;margin:4px 0 2px}
+.pack small{font-size:15px;color:#4a5b78}
+.pack .btn{width:100%;margin-top:14px}
+.state{border-radius:18px;padding:18px 20px;background:var(--navy2);border:2px dashed var(--gold);margin-bottom:18px}
+.state h3{color:var(--gold);margin:0 0 6px}
+.state p{margin:0;color:#e9eef8}
+.howto{background:var(--navy2);border-radius:20px;padding:20px 22px}
+.howto h3{color:var(--gold)}
+.howto ol{margin:0 0 12px;padding-left:22px}
+.howto li{margin:4px 0}
+.howto p{margin:8px 0 0;font-size:15px;color:#c9d4e8}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.mapbox{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:10px}
+.mapbox svg{width:100%;height:auto;display:block}
+.mapbox svg text{font-family:Nunito,sans-serif;font-weight:800;fill:#1B3A6B}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 8px}
+.row div{border-radius:12px;padding:14px 6px;text-align:center;font-weight:800;font-size:15px;background:var(--soft);border:1px solid var(--line);line-height:1.25}
+.row div.us{background:var(--gold);color:var(--navy2);border-color:var(--gold2);transform:scale(1.06);box-shadow:0 6px 0 var(--gold2)}
+.youare{text-align:center;font-weight:800;color:var(--mut);font-size:15px}
+.steps{margin:18px 0 0;padding-left:22px}
+.steps li{margin:6px 0}
+.pin{animation:pulse 1.8s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.vote{background:var(--soft)}
+.vote .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label.opt{display:flex;align-items:center;gap:12px;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;min-height:64px;font-weight:800;font-size:18px}
+label.opt input{width:22px;height:22px;accent-color:var(--navy)}
+label.opt:has(input:checked){border-color:var(--navy);background:light-dark(#fff7e6,#1d3560);box-shadow:0 4px 0 var(--gold)}
+label.opt svg{width:44px;height:44px;flex:none}
+.wi{margin-top:12px}
+.wi input,.fld input{width:100%;font:16px Nunito,sans-serif;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.fld{margin-top:12px}
+.fld label{font-weight:700;font-size:15px;display:block;margin-bottom:4px}
+.thanks{background:var(--navy);color:#fff;border-radius:20px;padding:22px}
+.thanks h3{color:var(--gold)}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.story .big{font:700 clamp(64px,10vw,120px)/1 "Josefin Sans",sans-serif;color:var(--navy);margin:0}
+:root[data-theme=dark] .story .big{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .story .big{color:var(--gold)}}
+footer{background:var(--navy2);color:#dfe7f5;padding:40px max(5vw,16px) 30px}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+footer img{width:140px}
+footer h3{color:var(--gold);font-size:22px}
+footer p{margin:4px 0}
+footer a{color:#fff;font-weight:700}
+footer .fine{grid-column:1/-1;font-size:14px;color:#a9b6cf;border-top:1px solid #2d4a7a;padding-top:14px}
+.hidden{display:none!important}
+@media (max-width:900px){.frozen .wrap,.mapgrid,.vote .wrap,.story .wrap{grid-template-columns:minmax(0,1fr)}.fotd{grid-template-columns:repeat(auto-fit,minmax(9em,1fr))}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .scene{order:-1;height:250px;margin:-10px 0 -10px}.hero .logo{width:200px}.strip .wrap{grid-template-columns:minmax(0,1fr)}nav .links{width:100%;overflow-x:auto;flex-wrap:nowrap}nav .links a{flex:none}}
+@media (max-width:520px){.packs,.opts{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:72px minmax(0,1fr)}.card .art{width:72px;height:72px}.card .art svg{width:60px;height:60px}.row div{font-size:13px;padding:10px 4px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+.fcard ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.fcard li{display:flex;justify-content:space-between;gap:10px;font-size:15px;border-bottom:1px dashed var(--line);padding-bottom:5px}
+.fcard li b{font-family:"Josefin Sans",sans-serif}
+.fcard li span{text-align:right;color:var(--mut)}
+.fcard li.on{color:var(--ink)}.fcard li.on b{color:var(--ink);background:var(--gold);color:var(--navy2);border-radius:6px;padding:0 6px}
+.deals{background:var(--navy);color:#fff}
+.deals h2{color:#fff}.deals .lede{color:#dfe7f5}
+.deals .packs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pack .tagline{display:inline-block;background:var(--navy);color:var(--gold);font-weight:800;font-size:14px;border-radius:999px;padding:3px 10px;margin-top:8px}
+.pack p{margin:8px 0 0;font-size:15px;color:#33456a}
+.cook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cook>div{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:20px}
+.cook h3{display:flex;align-items:center;gap:10px}
+.cook h3 i{font-style:normal;background:var(--navy);color:var(--gold);border-radius:999px;font-size:15px;padding:3px 10px;white-space:nowrap}
+.cook ol{margin:0;padding-left:20px}.cook li{margin:5px 0}
+.glaze{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.glaze>div{border-radius:20px;padding:20px;background:var(--navy);color:#fff}
+.glaze h3{color:var(--gold)}.glaze p{margin:0}
+.mapwrap{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#cfe3b0}
+.mapscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mapscroll svg{display:block;width:100%;min-width:760px;height:auto}
+.mapscroll svg text{font-family:Nunito,sans-serif;font-weight:800;fill:#1d2b40;paint-order:stroke;stroke:#fffdf5;stroke-width:2.2px;stroke-linejoin:round}
+.mapscroll svg text.lt{fill:#fff;stroke:none}
+.mapscroll svg text.sm{font-weight:700}
+.route{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .3s}
+.route.on{opacity:1}
+.route .r1{stroke:#1B3A6B;stroke-width:6}
+.route .r2{stroke:#F9BC5B;stroke-width:3.4;stroke-dasharray:6 5;animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-11}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 14px}
+.chip{min-height:46px;padding:10px 18px;border-radius:999px;border:2px solid var(--navy);background:var(--bg);color:var(--ink);font:800 16px Nunito,sans-serif;cursor:pointer}
+:root[data-theme=dark] .chip{border-color:var(--gold)}
+.chip[aria-pressed=true]{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.chip:focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
+.findgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.routebox{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:20px}
+.routebox h3{margin-bottom:8px}
+.routebox ol{margin:0;padding-left:22px}.routebox li{margin:6px 0}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.timeline>div{border-top:8px solid var(--gold);background:var(--soft);border-radius:0 0 20px 20px;padding:18px 20px}
+.timeline b{display:block;font:700 clamp(36px,5vw,52px)/1 "Josefin Sans",sans-serif;color:var(--navy);margin-bottom:8px}
+:root[data-theme=dark] .timeline b{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .timeline b{color:var(--gold)}}
+.timeline p{margin:0}
+@media (max-width:900px){.deals .packs,.cook,.timeline{grid-template-columns:minmax(0,1fr)}.findgrid,.glaze{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gCrust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C46A"/><stop offset="1" stop-color="#C9782A"/></linearGradient>
+<linearGradient id="gPretz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8742F"/><stop offset="1" stop-color="#6E3A12"/></linearGradient>
+<radialGradient id="gHole" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F7CF85"/><stop offset="1" stop-color="#C47A2C"/></radialGradient>
+<radialGradient id="gCookie" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E9BF7C"/><stop offset="1" stop-color="#B9823F"/></radialGradient>
+<radialGradient id="gRed" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C8303F"/><stop offset="1" stop-color="#7E1426"/></radialGradient>
+<symbol id="pie" viewBox="0 0 120 120"><path d="M12 76 A48 48 0 0 1 108 76 Q60 86 12 76Z" fill="url(#gCrust)"/><path d="M12 76 Q60 86 108 76" fill="none" stroke="#A85F1E" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M30 46 q8 10 16 0 t16 0 t16 0 t14 2" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".92"/><path d="M28 62 q10 8 20 0 t20 0 t20 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><ellipse cx="44" cy="40" rx="10" ry="4" fill="#fff" opacity=".35"/></symbol>
+<symbol id="savory" viewBox="0 0 120 120"><path d="M12 76 A48 48 0 0 1 108 76 Q60 86 12 76Z" fill="url(#gCrust)"/><path d="M12 76 Q60 86 108 76" fill="none" stroke="#A85F1E" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M40 50l6 6M58 42l6 6M76 50l6 6" stroke="#9A561B" stroke-width="5" stroke-linecap="round"/><ellipse cx="44" cy="40" rx="10" ry="4" fill="#fff" opacity=".35"/></symbol>
+<symbol id="pretzel" viewBox="0 0 120 120"><g><rect x="14" y="40" width="40" height="34" rx="16" fill="url(#gPretz)" transform="rotate(-14 34 57)"/><rect x="50" y="30" width="40" height="34" rx="16" fill="url(#gPretz)" transform="rotate(10 70 47)"/><rect x="40" y="64" width="40" height="34" rx="16" fill="url(#gPretz)" transform="rotate(-4 60 81)"/><g fill="#fff"><rect x="26" y="48" width="4" height="3" rx="1"/><rect x="38" y="56" width="3" height="4" rx="1"/><rect x="62" y="38" width="4" height="3" rx="1"/><rect x="74" y="46" width="3" height="4" rx="1"/><rect x="52" y="74" width="4" height="3" rx="1"/><rect x="66" y="82" width="3" height="4" rx="1"/></g></g><path d="M84 74h28l-4 32H88z" fill="#fff"/><ellipse cx="98" cy="74" rx="14" ry="5" fill="#F2B233"/><path d="M86 76q4 8 6 2" stroke="#F2B233" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="hole" viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="url(#gHole)"/><g fill="#fff" opacity=".9"><circle cx="44" cy="40" r="3"/><circle cx="58" cy="32" r="2.5"/><circle cx="72" cy="40" r="3"/><circle cx="50" cy="52" r="2"/><circle cx="66" cy="54" r="2.5"/><circle cx="38" cy="60" r="2"/><circle cx="80" cy="58" r="2"/><circle cx="60" cy="70" r="2"/></g><ellipse cx="46" cy="42" rx="12" ry="7" fill="#fff" opacity=".35"/></symbol>
+<symbol id="shake" viewBox="0 0 120 120"><path d="M66 6 l-8 40" stroke="#E2463F" stroke-width="7" stroke-linecap="round"/><path d="M34 46h52l-8 68H42z" fill="#fff"/><path d="M36 60h48l-1.5 12H37.5z" fill="#F9BC5B"/><path d="M38.5 84h43l-1.5 12h-40z" fill="#F9BC5B"/><circle cx="44" cy="44" r="10" fill="#fff"/><circle cx="60" cy="38" r="13" fill="#fff"/><circle cx="76" cy="44" r="10" fill="#fff"/><path d="M34 46h52" stroke="#dfe5ef" stroke-width="3"/><circle cx="62" cy="22" r="8" fill="#D2232A"/><path d="M62 15q4-8 10-10" stroke="#3d7a32" stroke-width="3" fill="none"/></symbol>
+<symbol id="cookie" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="url(#gCookie)"/><g fill="#4A2A14"><circle cx="44" cy="44" r="6"/><circle cx="72" cy="38" r="5"/><circle cx="80" cy="66" r="6"/><circle cx="52" cy="74" r="5"/><circle cx="62" cy="56" r="4"/><circle cx="36" cy="64" r="4"/></g></symbol>
+<symbol id="redvelvet" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="url(#gRed)"/><g fill="#fff"><circle cx="44" cy="44" r="6"/><circle cx="72" cy="38" r="5"/><circle cx="80" cy="66" r="6"/><circle cx="52" cy="74" r="5"/><circle cx="62" cy="56" r="4"/></g></symbol>
+<symbol id="brownie" viewBox="0 0 120 120"><rect x="18" y="26" width="84" height="68" rx="10" fill="#5B341C"/><rect x="18" y="26" width="84" height="16" rx="8" fill="#764628"/><path d="M28 56q14-10 28 0t28 0" stroke="#D99A45" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 76q12-8 26 0t26 0" stroke="#D99A45" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="bar" viewBox="0 0 120 120"><rect x="16" y="30" width="88" height="62" rx="10" fill="#D9A35A"/><rect x="16" y="30" width="88" height="18" rx="8" fill="#F2D08E"/><g fill="#7B4A23"><circle cx="34" cy="62" r="5"/><circle cx="58" cy="72" r="4"/><circle cx="80" cy="60" r="5"/><circle cx="46" cy="80" r="3"/><circle cx="90" cy="80" r="3"/></g></symbol>
+<symbol id="crispie" viewBox="0 0 120 120"><rect x="18" y="30" width="84" height="62" rx="12" fill="#F1E2B8"/><g fill="#D9BE7E"><circle cx="30" cy="44" r="4"/><circle cx="48" cy="52" r="4"/><circle cx="66" cy="42" r="4"/><circle cx="86" cy="50" r="4"/><circle cx="36" cy="72" r="4"/><circle cx="58" cy="78" r="4"/><circle cx="80" cy="74" r="4"/><circle cx="70" cy="60" r="4"/></g></symbol>
+<symbol id="muffin" viewBox="0 0 120 120"><path d="M32 64h56l-8 44H40z" fill="#3E6FB8"/><path d="M40 64v44M52 64v44M68 64v44M80 64v44" stroke="#2c5594" stroke-width="3"/><path d="M24 66c0-30 72-30 72 0z" fill="url(#gCookie)"/><g fill="#3b2a6b"><circle cx="44" cy="50" r="5"/><circle cx="64" cy="44" r="5"/><circle cx="76" cy="56" r="4"/><circle cx="54" cy="58" r="4"/></g></symbol>
+<symbol id="water" viewBox="0 0 120 120"><rect x="44" y="10" width="32" height="12" rx="3" fill="#2B7BD6"/><path d="M40 24h40v8c6 6 6 10 6 18v52q0 8-8 8H42q-8 0-8-8V50c0-8 0-12 6-18z" fill="#cfe6ff"/><rect x="34" y="58" width="52" height="24" fill="#2B7BD6"/></symbol>
+<symbol id="oreo" viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="#2a2320"/><circle cx="60" cy="60" r="31" fill="none" stroke="#4a3f3a" stroke-width="3" stroke-dasharray="4 5"/><path d="M28 64h64" stroke="#fff" stroke-width="7"/></symbol>
+<symbol id="lime" viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="#7DBB3A"/><circle cx="60" cy="60" r="34" fill="#E5F3A6"/><path d="M60 26v68M26 60h68M36 36l48 48M84 36L36 84" stroke="#B5D96A" stroke-width="3"/></symbol>
+<symbol id="rhubarb" viewBox="0 0 120 120"><path d="M40 108q6-50 0-70M60 108q2-56 0-74M80 108q-6-50 0-70" stroke="#D2445A" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M28 40q12-30 32-10q20-20 32 10q-30 10-64 0z" fill="#5E9E3C"/></symbol>
+<symbol id="idea" viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="#F9BC5B"/><path d="M60 34v52M34 60h52" stroke="#1B3A6B" stroke-width="10" stroke-linecap="round"/></symbol>
+<symbol id="tea" viewBox="0 0 120 120"><path d="M70 6 l-6 34" stroke="#1B3A6B" stroke-width="6" stroke-linecap="round"/><path d="M32 34h56l-8 78H40z" fill="#e8f3ff" opacity=".95"/><path d="M35 52h50l-6 58H41z" fill="#B5651D"/><rect x="44" y="58" width="12" height="12" rx="2" fill="#fff" opacity=".7" transform="rotate(12 50 64)"/><rect x="62" y="70" width="12" height="12" rx="2" fill="#fff" opacity=".7" transform="rotate(-10 68 76)"/><circle cx="78" cy="36" r="10" fill="#F4D03F"/><circle cx="78" cy="36" r="6" fill="#FBE79A"/></symbol>
+</defs>
+</svg>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.webp" alt="">Bubs Bakery</a>
+    <div class="links"><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#map">Find us</a><a href="#vote">Vote</a><a href="#history">Our history</a></div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="logo.webp" alt="Bubs Bakery logo, est. 2008">
+      <h1>Homemade <b>fried pies</b> at the Carroll County Fair</h1>
+      <p class="when" id="when">Under the grandstand in Milledgeville, Illinois.</p>
+      <div id="cdwrap">
+        <div class="cd" role="timer" aria-live="off">
+          <div><b id="cdD">0</b><span>days</span></div>
+          <div><b id="cdH">0</b><span>hours</span></div>
+          <div><b id="cdM">0</b><span>minutes</span></div>
+          <div><b id="cdS">0</b><span>seconds</span></div>
+        </div>
+      </div>
+      <div class="cta"><a class="btn" href="#deals">Order frozen pies</a><a class="btn ghost" href="#map">Find our stand</a></div>
+    </div>
+    <div class="scene" id="scene" aria-hidden="true"></div>
+  </div>
+</header>
+
+<section class="strip band" aria-label="Why Bubs">
+  <div class="wrap">
+    <div><h3>Chef-made from scratch</h3><p>Everything is homemade by a culinary-trained chef, and made with love.</p></div>
+    <div><h3>The old-fashioned way</h3><p>Our fried pies are made the way they used to be, with lard.</p></div>
+    <div><h3>At the fair since 2016</h3><p>Bubs Bakery started in 2008. Find us under the grandstand every August.</p></div>
+  </div>
+</section>
+
+<section class="band" id="menu">
+  <div class="wrap">
+    <h2>The menu</h2>
+    <p class="lede">Fried pies and snacks hot from the fryer, ice-cold refreshments, and a bakery case full of homemade treats.</p>
+    <div class="sub"><h3>Fried pies</h3></div>
+    <div class="cats" id="pies"></div>
+    <div class="sub"><h3>Snacks</h3></div>
+    <div class="cats" id="snacks"></div>
+    <div class="sub"><h3>Refreshments</h3></div>
+    <div class="cats" id="drinks"></div>
+    <div class="sub"><h3>The bakery case</h3><p>Changes year to year, while they last.</p></div>
+    <div class="cats" id="bakery"></div>
+  </div>
+</section>
+
+<section class="deals band" id="deals">
+  <div class="wrap">
+    <h2>Deals</h2>
+    <p class="lede">A combo for the fair, and frozen fried pies to take home.</p>
+    <div class="state" id="ostate"></div>
+    <div class="packs">
+      <div class="pack"><div class="n">Pie + Shake</div><div class="p">$10</div><p>Any sweet fried pie with a 16 oz vanilla or chocolate shake. Order at the stand.</p></div>
+      <div class="pack"><div class="n">6-pack</div><div class="p">Frozen · $30</div><span class="tagline">Unfried · Saturday pickup</span><p>Apple, Cherry, Peach and Raspberry. Pick your flavors at checkout.</p><a class="btn" id="b6" href="#deals">Order a 6-pack</a></div>
+      <div class="pack"><div class="n">12-pack</div><div class="p">Frozen · $55</div><span class="tagline">Unfried · Saturday pickup</span><p>Apple, Cherry, Peach and Raspberry. Pick your flavors at checkout.</p><a class="btn" id="b12" href="#deals">Order a 12-pack</a></div>
+    </div>
+    <p>6-packs and 12-packs are only sold frozen and unfried, and can only be picked up at our stand on Saturday of the fair. Every pie is stamped with its letter (A, C, P or R) so you know which is which. <a href="#cook" style="color:var(--gold);font-weight:800">How to cook them</a></p>
+  </div>
+</section>
+
+<section class="band" id="cook">
+  <div class="wrap">
+    <h2>Cooking your frozen pies</h2>
+    <p class="lede">Lost the bag? Here's every way to cook them. Cook straight from frozen after a short rest, until golden and hot in the center.</p>
+    <div class="cook">
+      <div><h3>Deep fryer <i>350°F</i></h3><ol><li>Let pies sit out 10 minutes.</li><li>Fry 5 to 7 minutes, turning once, until golden.</li><li>Drain and cool 5 minutes.</li></ol></div>
+      <div><h3>Air fryer <i>350°F</i></h3><ol><li>Let pies sit out 10 minutes.</li><li>Brush or spray lightly with oil.</li><li>Cook 8 to 10 minutes, flipping halfway, until golden.</li></ol></div>
+      <div><h3>Oven <i>400°F</i></h3><ol><li>Let pies sit out 10 minutes.</li><li>Brush lightly with oil or melted butter and set on a lined baking sheet.</li><li>Bake 15 to 20 minutes, flipping halfway, until golden.</li></ol></div>
+    </div>
+    <div class="glaze">
+      <div><h3>Vanilla glaze</h3><p>Mix 1 cup powdered sugar, 2 Tbsp milk and ¼ tsp vanilla. Add more milk for thinner, less for thicker. Cool pies 5 minutes, then glaze.</p></div>
+      <div><h3>Storage</h3><p>Keep frozen and enjoy within 3 months. Do not refreeze once thawed. Contains wheat, milk and lard (pork). Made in a facility that also processes nuts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="map" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Find our stand</h2>
+    <p class="lede">We're under the grandstand at the Carroll County Fairgrounds, 28374 Milledgeville Road. Pick where you parked and follow the gold path.</p>
+    <div class="chips" role="group" aria-label="Where did you park?">
+      <button class="chip" type="button" data-r="main" aria-pressed="true">Main parking</button>
+      <button class="chip" type="button" data-r="west" aria-pressed="false">West parking</button>
+      <button class="chip" type="button" data-r="live" aria-pressed="false">Livestock parking</button>
+      <button class="chip" type="button" data-r="acc" aria-pressed="false">Accessible parking</button>
+      <button class="chip" type="button" data-r="east" aria-pressed="false">East gate</button>
+    </div>
+    <div class="mapwrap">
+      <div class="mapscroll" id="mapscroll">
+        <svg viewBox="88 124 626 416" role="img" aria-labelledby="mapT">
+          <title id="mapT">Carroll County Fairgrounds map with walking paths to the Bubs Bakery stand under the grandstand</title>
+          <defs>
+            <pattern id="stalls" width="8" height="12" patternUnits="userSpaceOnUse"><rect width="8" height="12" fill="#8f979f"/><path d="M0 0v5M0 7v5" stroke="#d9dde2" stroke-width=".8"/></pattern>
+            <pattern id="grass" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#bcd99a"/><path d="M2 3l1-2M7 8l1-2" stroke="#a9cb83" stroke-width=".8"/></pattern>
+            <g id="tree"><circle r="6" fill="#5f9a45"/><circle r="4" cx="-1.5" cy="-1.5" fill="#79b45a"/></g>
+          </defs>
+          <rect x="88" y="124" width="626" height="416" fill="url(#grass)"/>
+          <rect x="88" y="128" width="626" height="12" fill="#6f7882"/>
+          <text class="lt" x="400" y="137" text-anchor="middle" font-size="8">Milledgeville Road</text>
+          <text class="lt sm" x="122" y="137" font-size="6.5">West entrance</text>
+          <text class="lt sm" x="540" y="137" font-size="6.5" text-anchor="middle">Main entrance</text>
+          <text class="lt sm" x="706" y="137" font-size="6.5" text-anchor="end">East entrance</text>
+          <rect x="110" y="140" width="10" height="168" fill="#9aa2ab"/>
+          <rect x="673" y="140" width="10" height="400" fill="#9aa2ab"/>
+          <rect x="135" y="146" width="162" height="74" rx="4" fill="url(#stalls)"/>
+          <text x="216" y="186" text-anchor="middle" font-size="12">West parking</text>
+          <rect x="320" y="146" width="340" height="82" rx="4" fill="url(#stalls)"/>
+          <text x="490" y="192" text-anchor="middle" font-size="13">Main parking</text>
+          <rect x="600" y="500" width="73" height="38" rx="4" fill="url(#stalls)"/>
+          <text x="636" y="523" text-anchor="middle" font-size="7">Livestock parking</text>
+          <rect x="110" y="297" width="573" height="16" fill="#ead2a2"/>
+          <text x="160" y="308" font-size="7" class="sm">Service road</text>
+          <rect x="228" y="474" width="455" height="7" fill="#9aa2ab"/>
+          <text class="lt sm" x="250" y="480" font-size="5.5">Fire road</text>
+          <rect x="228" y="313" width="430" height="160" fill="#f3e3bd"/>
+          <ellipse cx="340" cy="246" rx="96" ry="33" fill="#c98b55"/>
+          <ellipse cx="340" cy="246" rx="76" ry="20" fill="#9cc773"/>
+          <text x="340" y="224" text-anchor="middle" font-size="7" class="sm">Track</text>
+          <rect x="322" y="237" width="36" height="16" rx="2" fill="#fff" stroke="#9aa7b8" stroke-width=".8"/>
+          <text x="340" y="248" text-anchor="middle" font-size="7.5">Stage</text>
+          <rect x="288" y="276" width="106" height="22" rx="2" fill="#132b52"/>
+          <path d="M292 282h98M292 287h98M292 292h98" stroke="#2c4a7f" stroke-width="1.6"/>
+          <text class="lt" x="333" y="291" text-anchor="middle" font-size="9.5">Grandstand</text>
+          <rect x="378" y="281" width="11" height="11" rx="2" fill="#fff"/><path d="M383.5 283.5v6M380.5 286.5h6" stroke="#d2232a" stroke-width="2"/>
+          <ellipse cx="157" cy="250" rx="17" ry="11" fill="#e3c393" stroke="#b89566" stroke-width=".8"/>
+          <text x="157" y="275" text-anchor="middle" font-size="6.5" class="sm">Horse arena</text>
+          <rect x="181" y="232" width="12" height="32" fill="#fff" stroke="#9aa7b8" stroke-width=".8"/>
+          <rect x="198" y="236" width="10" height="26" fill="#fff" stroke="#9aa7b8" stroke-width=".8"/>
+          <text x="196" y="286" text-anchor="middle" font-size="6.5" class="sm">Antique tractors · Rabbits</text>
+          <rect x="432" y="238" width="28" height="8" rx="2" fill="#1B3A6B"/>
+          <text x="464" y="245" font-size="7.5">Main gate</text>
+          <rect x="433" y="251" width="30" height="45" fill="#fff" stroke="#9aa7b8" stroke-width=".8"/>
+          <text x="448" y="273" text-anchor="middle" font-size="6.5" transform="rotate(-90 448 273)" dy="2">Commercial</text>
+          <rect x="471" y="263" width="24" height="33" fill="#fff" stroke="#9aa7b8" stroke-width=".8"/>
+          <text x="483" y="281" text-anchor="middle" font-size="6.5" transform="rotate(-90 483 281)" dy="2">4-H bldg</text>
+          <rect x="590" y="243" width="40" height="15" fill="#fff" stroke="#9aa7b8" stroke-width=".8"/>
+          <text x="610" y="253" text-anchor="middle" font-size="6">Security</text>
+          <rect x="667" y="241" width="10" height="14" rx="2" fill="#1B3A6B"/>
+          <text x="662" y="272" text-anchor="end" font-size="7">East gate</text>
+          <rect x="114" y="196" width="12" height="10" rx="2" fill="#1B3A6B"/>
+          <text x="140" y="212" font-size="7">West gate</text>
+          <g><rect x="504" y="244" width="11" height="10" rx="2" fill="#2b6cc4"/><text class="lt" x="509.5" y="252" text-anchor="middle" font-size="7">P</text></g>
+          <g><rect x="208" y="318" width="11" height="10" rx="2" fill="#2b6cc4"/><text class="lt" x="213.5" y="326" text-anchor="middle" font-size="7">P</text></g>
+          <text x="203" y="326" text-anchor="end" font-size="6" class="sm">Accessible</text>
+          <rect x="235" y="330" width="23" height="56" fill="#fff" stroke="#9aa7b8" stroke-width=".8"/>
+          <rect x="263" y="330" width="25" height="56" fill="#fff" stroke="#9aa7b8" stroke-width=".8"/>
+          <text x="229" y="350" text-anchor="end" font-size="6.2" class="sm">Antiques · Floriculture</text>
+          <text x="229" y="358" text-anchor="end" font-size="6.2" class="sm">Farm Produce · Education</text>
+          <text x="262" y="398" text-anchor="middle" font-size="6.2" class="sm">Hobbies · Culinary</text>
+          <text x="262" y="406" text-anchor="middle" font-size="6.2" class="sm">Textiles · Fine Arts</text>
+          <rect x="346" y="320" width="37" height="13" fill="#fff" stroke="#9aa7b8" stroke-width=".8"/>
+          <text x="364.5" y="329" text-anchor="middle" font-size="6.5">Food</text>
+          <rect x="357" y="340" width="21" height="11" fill="#fff" stroke="#9aa7b8" stroke-width=".8"/>
+          <text x="367" y="361" text-anchor="middle" font-size="6" class="sm">Bank Pavilion</text>
+          <rect x="406" y="320" width="24" height="35" fill="#fff" stroke="#1B3A6B" stroke-width="1"/>
+          <text x="418" y="340" text-anchor="middle" font-size="6.5">Office</text>
+          <rect x="440" y="318" width="15" height="27" fill="#fff" stroke="#9aa7b8" stroke-width=".8"/>
+          <text x="447.5" y="331" text-anchor="middle" font-size="6" transform="rotate(-90 447.5 331)" dy="2">Food</text>
+          <rect x="518" y="345" width="15" height="25" fill="#fff" stroke="#9aa7b8" stroke-width=".8"/>
+          <g fill="#b5493b"><rect x="560" y="318" width="76" height="19"/><rect x="560" y="343" width="63" height="17"/><rect x="560" y="367" width="76" height="28"/><rect x="560" y="400" width="76" height="28"/><rect x="497" y="433" width="46" height="22"/></g>
+          <g font-size="7.5"><text class="lt" x="598" y="330" text-anchor="middle">Poultry</text><text class="lt" x="591" y="354" text-anchor="middle">Sheep</text><text class="lt" x="598" y="384" text-anchor="middle">Dairy</text><text class="lt" x="598" y="417" text-anchor="middle">Beef</text><text class="lt" x="520" y="447" text-anchor="middle">Beef</text></g>
+          <ellipse cx="517" cy="408" rx="21" ry="13" fill="#e3c393" stroke="#b89566" stroke-width=".8"/>
+          <text x="517" y="411" text-anchor="middle" font-size="6.5">Arena</text>
+          <path d="M432 430h48M432 440h48" stroke="#8b6a45" stroke-width="1.2"/>
+          <text x="330" y="440" text-anchor="middle" font-size="14">Midway</text>
+          <g id="trees"></g>
+          <g class="route" data-r="main"><path class="r1" d="M445 214 L445 242 L426 250 L426 305 L397 305"/><path class="r2" d="M445 214 L445 242 L426 250 L426 305 L397 305"/></g>
+          <g class="route" data-r="west"><path class="r1" d="M200 205 L126 205 L115 212 L115 305 L327 305"/><path class="r2" d="M200 205 L126 205 L115 212 L115 305 L327 305"/></g>
+          <g class="route" data-r="live"><path class="r1" d="M640 512 L640 478 L420 478 L395 450 L395 330 L384 314"/><path class="r2" d="M640 512 L640 478 L420 478 L395 450 L395 330 L384 314"/></g>
+          <g class="route" data-r="acc"><path class="r1" d="M213 318 L220 305 L327 305 M509 255 L502 262 L502 305 L397 305"/><path class="r2" d="M213 318 L220 305 L327 305 M509 255 L502 262 L502 305 L397 305"/></g>
+          <g class="route" data-r="east"><path class="r1" d="M668 250 L645 252 L645 305 L397 305"/><path class="r2" d="M668 250 L645 252 L645 305 L397 305"/></g>
+          <circle class="pin" cx="362" cy="305" r="9" fill="#F9BC5B"/>
+          <path d="M356 298 L362 293 L368 298Z" fill="#F9BC5B" stroke="#1B3A6B" stroke-width="1"/>
+          <rect x="327" y="297.5" width="70" height="15" rx="7.5" fill="#F9BC5B" stroke="#1B3A6B" stroke-width="1.6"/>
+          <text x="362" y="308.5" text-anchor="middle" font-size="9" style="stroke:none;fill:#132b52">Bubs Bakery</text>
+          <g transform="translate(140 452)"><circle r="11" fill="#fff" stroke="#1B3A6B" stroke-width="1"/><path d="M0 -8 L4 3 L0 1 L-4 3Z" fill="#1B3A6B"/><text y="22" text-anchor="middle" font-size="7">N</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="findgrid" style="margin-top:22px">
+      <div class="routebox" aria-live="polite"><h3 id="rtitle"></h3><ol id="rsteps"></ol></div>
+      <div>
+        <h3>Standing in front of our window</h3>
+        <div class="row" aria-label="Stands under the grandstand, left to right">
+          <div>Lions Club burgers</div><div class="us">Bubs Bakery</div><div>Nurses station</div><div>4-H ice cream</div>
+        </div>
+        <p class="youare">▲ You, facing the stands</p>
+        <p class="note">Map drawn from the fair's official fairgrounds map. Not to scale.</p>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Carroll+County+Fairgrounds+28374+Milledgeville+Rd+Milledgeville+IL+61051">Directions to the fairgrounds</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vote band" id="vote">
+  <div class="wrap">
+    <div>
+      <h2>Vote for our next flavor</h2>
+      <p class="lede">We're adding a new fried pie. Which one should it be? Pick one, or tell us your own idea.</p>
+    </div>
+    <div>
+      <form id="vform" name="flavor-vote" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="flavor-vote">
+        <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend class="hidden">New flavor</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="flavor" value="Oreo" id="fOreo" required><svg><use href="#oreo"/></svg>Oreo</label>
+            <label class="opt"><input type="radio" name="flavor" value="Key Lime" id="fLime"><svg><use href="#lime"/></svg>Key Lime</label>
+            <label class="opt"><input type="radio" name="flavor" value="Rhubarb" id="fRhu"><svg><use href="#rhubarb"/></svg>Rhubarb</label>
+            <label class="opt"><input type="radio" name="flavor" value="Write-in" id="fOther"><svg><use href="#idea"/></svg>My own idea</label>
+          </div>
+        </fieldset>
+        <div class="wi hidden" id="wiBox"><label for="writein" class="hidden">Your flavor idea</label><input id="writein" name="write-in" maxlength="60" placeholder="Type your flavor idea"></div>
+        <div class="fld"><label for="vname">First name (optional)</label><input id="vname" name="name" maxlength="40" autocomplete="given-name"></div>
+        <div class="cta"><button class="btn" type="submit" style="background:var(--navy);border-color:var(--navy);color:#fff">Send my vote</button></div>
+        <p class="note">Votes go straight to Bubs Bakery. One vote per person, please.</p>
+      </form>
+      <div class="thanks hidden" id="vthanks" role="status"><h3>Thanks for voting!</h3><p id="vtext" style="margin:0"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="history">
+  <div class="wrap">
+    <h2>Our history</h2>
+    <p class="lede">Bubs Bakery is a one-chef operation. Every pie, pretzel bite and treat is made from scratch by a culinary-trained chef, with love and the old-fashioned way, with lard.</p>
+    <div class="timeline">
+      <div><b>2008</b><p>Bubs Bakery gets its start.</p></div>
+      <div><b>2016</b><p>Our first year at the Carroll County Fair in Milledgeville.</p></div>
+      <div><b>Today</b><p>Chef-made fried pies, snacks and treats, under the grandstand every August.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.webp" alt="Bubs Bakery logo">
+    <div><h3>Bubs Bakery</h3><p>Under the grandstand, Carroll County Fair</p><p>Milledgeville, Illinois · Est. 2008</p></div>
+    <div>
+      <p>Facebook: <a href="https://www.facebook.com/PiesPlus">facebook.com/PiesPlus</a></p>
+      <p>Call or text: <a href="tel:+18154995259">(815) 499-5259</a></p>
+      <p>Email: <a href="mailto:bubsbakery24@gmail.com">bubsbakery24@gmail.com</a></p>
+    </div>
+    <p class="fine">© Bubs Bakery · Cash, card and tap accepted at the stand.</p>
+  </div>
+</footer>
+<script>
+{
+/* ============ EDIT HERE ============
+   Fair dates are worked out automatically: the first full week of August (Tuesday to Saturday).
+   To hide a menu item, change show:true to show:false.
+   To add a photo, put the image file next to this page and set photo:"filename.jpg". */
+const CONFIG={
+  fairOpensHour:8,          /* countdown counts down to this time on Tuesday (fair time) */
+  ordersOpenDaysBefore:7,   /* online frozen-pack orders open this many days before the fair */
+  square6:"",               /* Square checkout link for the 6-pack */
+  square12:""               /* Square checkout link for the 12-pack */
+};
+/* Flavors of the Day: two specials each day. Change these any year. */
+const FOTD=[["Tuesday","S'mores"],["Wednesday","Reese's · Lemon Blueberry"],["Thursday","Strawberry Cheesecake"],["Friday","Nutella Brownie · Berry Medley"],["Saturday","Pecan · Apricot"]];
+const PIES=[
+  {name:"Sweet fried pies",price:"$6 · 2 for $10",art:"pie",show:true,photo:"",desc:"Hand-made fried pies, glazed and served hot.",tags:["Apple","Cherry","Peach","Raspberry"]},
+  {name:"Savory fried pies",price:"$8",art:"savory",show:true,photo:"",desc:"A hot, hearty meal you can hold in one hand.",tags:["Philly","Chicken Bacon Ranch","Cheeseburger","Buffalo Chicken","Pizza"]}
+];
+const SNACKS=[
+  {name:"Pretzel Bites",price:"$10",art:"pretzel",show:true,photo:"",desc:"Soft pretzel bites with our homemade beer cheese.",tags:[]},
+  {name:"Parmesan Bites",price:"$8",art:"pretzel",show:true,photo:"",desc:"Pretzel bites tossed in parmesan, served with homemade marinara sauce.",tags:[]},
+  {name:"Donut Holes",price:"$5",art:"hole",show:true,photo:"",desc:"Warm and sugared, served with homemade chocolate sauce.",tags:[]}
+];
+const DRINKS=[
+  {name:"Ice Cream Shakes",price:"$6",art:"shake",show:true,photo:"",desc:"16 oz, topped with whipped cream.",tags:["Vanilla","Chocolate"]},
+  {name:"Water, pop and coffee",price:"$1",art:"water",show:true,photo:"",desc:"Still a buck. Ice cold water and pop, hot coffee.",tags:[]},
+  {name:"Iced tea",price:"$3",art:"tea",show:true,photo:"",desc:"Cold iced tea for a hot fair day.",tags:[]}
+];
+const BAKERY=[
+  {name:"Chocolate Chip Cookie",price:"$2",art:"cookie",show:true,photo:""},
+  {name:"Red Velvet White Chocolate Cookie",price:"$2",art:"redvelvet",show:true,photo:""},
+  {name:"Peruvian Cookie",price:"$4",art:"cookie",show:true,photo:""},
+  {name:"Everything Good Bars",price:"$4",art:"bar",show:true,photo:""},
+  {name:"PB Brownie",price:"$3",art:"brownie",show:true,photo:""},
+  {name:"Banana Bar",price:"$3",art:"bar",show:true,photo:""},
+  {name:"Rice Crispie",price:"$3",art:"crispie",show:true,photo:""},
+  {name:"Muffins",price:"$3",art:"muffin",show:true,photo:"",tags:["Chocolate","Banana","Blueberry"]}
+];
+/* ============ END EDIT ============ */
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const tz="America/Chicago";
+const fmt=(d,o)=>new Intl.DateTimeFormat("en-US",Object.assign({timeZone:tz},o)).format(d);
+const p2=n=>String(n).padStart(2,"0");
+/* first full week of August, Sunday to Saturday; fair runs Tuesday to Saturday. August is CDT (-05:00). */
+const fairFor=y=>{const dow=new Date(Date.UTC(y,7,1)).getUTCDay();const sun=1+((7-dow)%7);
+  return{start:new Date(`${y}-08-${p2(sun+2)}T${p2(CONFIG.fairOpensHour)}:00:00-05:00`),end:new Date(`${y}-08-${p2(sun+6)}T23:00:00-05:00`),fri:new Date(`${y}-08-${p2(sun+5)}T23:59:00-05:00`)}};
+const nowY=+fmt(new Date(),{year:"numeric"});
+let F=fairFor(nowY);if(new Date()>F.end)F=fairFor(nowY+1);
+const start=F.start,end=F.end,oClose=F.fri,oOpen=new Date(start.getTime()-CONFIG.ordersOpenDaysBefore*86400000-CONFIG.fairOpensHour*3600000);
+const todayName=fmt(new Date(),{weekday:"long"});
+const inFair=()=>{const n=new Date();return n>=start&&n<=end};
+
+const card=i=>{
+  const art=i.photo?`<img src="${esc(i.photo)}" alt="${esc(i.name)}" loading="lazy">`:`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${esc(i.art)}"/></svg>`;
+  const tags=(i.tags||[]).map(t=>`<span>${esc(t)}</span>`).join("");
+  return `<article class="card"><div class="art">${art}</div><div><h3>${esc(i.name)}</h3><span class="price">${esc(i.price)}</span>${i.desc?`<p>${esc(i.desc)}</p>`:""}${tags?`<div class="tags">${tags}</div>`:""}</div></article>`;
+};
+const fill=(id,list,extra="")=>{const v=list.filter(i=>i.show);$(id).innerHTML=v.map(card).join("")+extra;if(!v.length&&!extra)$(id).previousElementSibling.classList.add("hidden")};
+const fotdCard=`<article class="card fcard"><div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#pie"/></svg></div><div><h3>Flavors of the Day</h3><span class="price">$6 · 2 for $10</span><p>Two special flavors every day of the fair.</p><ul>${FOTD.map(([d,f])=>`<li class="${inFair()&&d===todayName?"on":""}"><b>${esc(d)}</b><span>${esc(f)}</span></li>`).join("")}</ul></div></article>`;
+fill("pies",PIES,fotdCard);fill("snacks",SNACKS);fill("drinks",DRINKS);fill("bakery",BAKERY);
+
+/* hero scene */
+const items=[["pie",34,2,16,"",7,0,16],["hole",15,40,2,"",6,1.2,10],["shake",30,64,2,"wob",8,.4,6],["pretzel",32,6,54,"rev",7.5,2,22],["pie",26,56,46,"rev",6.5,1,14],["hole",12,84,40,"",5.5,.6,9],["cookie",20,76,72,"",7,1.6,20],["hole",10,44,80,"rev",6,2.4,8],["redvelvet",14,2,0,"",8,3,24]];
+$("scene").innerHTML=items.map(([a,w,x,y,c,d,dl,s])=>`<div class="fl ${c}" style="width:${w}%;aspect-ratio:1;left:${x}%;top:${y}%;--d:${d}s;--dl:-${dl}s;--s:${s}s"><svg viewBox="0 0 120 120"><use href="#${a}"/></svg></div>`).join("")+[[20,30],[50,20],[88,14],[40,64],[70,90],[10,90]].map(([x,y])=>`<span class="spark" style="left:${x}%;top:${y}%"></span>`).join("");
+
+/* dates + countdown */
+const range=`${fmt(start,{weekday:"long",month:"long",day:"numeric"})} to ${fmt(end,{weekday:"long",month:"long",day:"numeric",year:"numeric"})}`;
+$("when").innerHTML=`<strong>${esc(range)}</strong><br>Under the grandstand in Milledgeville, Illinois.`;
+const tick=()=>{
+  const now=new Date();
+  if(now>=start&&now<=end){$("cdwrap").innerHTML=`<p class="cdmsg">The fair is on! Come see us under the grandstand.</p>`;return false}
+  let t=Math.max(0,Math.floor((start-now)/1000));
+  $("cdD").textContent=Math.floor(t/86400);t%=86400;
+  $("cdH").textContent=p2(Math.floor(t/3600));t%=3600;
+  $("cdM").textContent=p2(Math.floor(t/60));$("cdS").textContent=p2(t%60);
+  return true;
+};
+if(tick()){const timer=setInterval(()=>{if(!tick())clearInterval(timer)},1000)}
+
+/* frozen order state. Add #preview-open or #preview-closed to the address to preview */
+const orderState=()=>{
+  const h=location.hash;
+  if(h==="#preview-open")return"open";if(h==="#preview-closed")return"closed";if(h==="#preview-soon")return"soon";
+  const n=new Date();
+  if(n<oOpen)return"soon";if(n<=oClose)return"open";return"closed";
+};
+const setOrders=()=>{
+  const s=orderState(),st=$("ostate");
+  const close=fmt(oClose,{weekday:"long",month:"long",day:"numeric"});
+  const msg={
+    soon:["Frozen pack orders open "+fmt(oOpen,{month:"long",day:"numeric"}),`Online ordering opens one week before the fair, on ${fmt(oOpen,{weekday:"long",month:"long",day:"numeric"})}, and closes ${close} at midnight. Pickup is Saturday at our stand.`],
+    open:["Frozen pack ordering is open!",`Order and pay online by ${close} at midnight. Pickup is Saturday at our stand.`],
+    closed:["Online ordering is closed",`You can still try! Stop by the Bubs Bakery window under the grandstand or call (815) 499-5259. If we have frozen packs left, you can buy one right there.`]
+  }[s];
+  st.innerHTML=`<h3>${esc(msg[0])}</h3><p>${esc(msg[1])}</p>`;
+  [["b6",CONFIG.square6],["b12",CONFIG.square12]].forEach(([id,url])=>{
+    const b=$(id),live=s==="open"&&/^https:\/\//.test(url);
+    b.href=live?url:"#deals";b.setAttribute("aria-disabled",String(!live));
+    b.textContent=live?b.dataset.l:(s==="open"?"Order link coming soon":s==="soon"?"Opens "+fmt(oOpen,{month:"short",day:"numeric"}):"Online orders closed");
+  });
+};
+$("b6").dataset.l="Order a 6-pack";$("b12").dataset.l="Order a 12-pack";
+document.querySelectorAll(".pack .btn").forEach(b=>b.addEventListener("click",e=>{if(b.getAttribute("aria-disabled")==="true")e.preventDefault()}));
+setOrders();addEventListener("hashchange",setOrders);
+
+/* map trees */
+const T=[[100,160],[100,185],[100,215],[100,245],[100,275],[100,330],[100,360],[100,390],[100,420],[100,450],[100,480],[100,510],[128,500],[160,505],[195,500],[230,500],[265,510],[300,500],[335,512],[370,505],[420,500],[455,512],[490,500],[525,512],[560,505],[700,160],[700,190],[700,225],[700,290],[700,330],[700,370],[700,410],[700,450],[150,395],[180,420],[205,440],[170,470],[215,470],[690,525],[250,265],[420,215],[300,213],[540,275],[568,288]];
+$("trees").innerHTML=T.map(([x,y])=>`<use href="#tree" x="${x}" y="${y}"/>`).join("");
+
+/* routes */
+const R={
+  main:["From Main parking",["Walk in through the Main Gate, at the south edge of Main parking.","Keep the Commercial Building on your left and walk south to the main walkway.","Turn right. We're under the grandstand on your right, just past the nurses station."]],
+  west:["From West parking",["Leave West parking through the West Gate and walk south along the road.","Turn left onto the service road and follow it east, past the horse arena and antique tractors.","Keep the grandstand on your left. We're near its east end, right after the Lions Club."]],
+  live:["From Livestock parking",["Walk in from Livestock parking and head west along the fire road.","Turn right and walk north through the midway, between the Bank Pavilion and the fair office.","You'll come out right at our window under the grandstand."]],
+  acc:["From accessible parking",["West lot, by the Antiques and Produce building: go north to the walkway and turn right. Follow it east to the grandstand.","East lot, by the 4-H building: go south to the walkway and turn right.","Either way, we're under the grandstand between the Lions Club and the nurses station."]],
+  east:["From the East Gate",["Come in through the East Gate and walk south to the main walkway.","Turn right and head west, past the 4-H and Commercial buildings.","We're under the grandstand on your right, just past the nurses station."]]
+};
+const pick=k=>{
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.r===k)));
+  document.querySelectorAll(".route").forEach(g=>g.classList.toggle("on",g.dataset.r===k));
+  $("rtitle").textContent=R[k][0];$("rsteps").innerHTML=R[k][1].map(t=>`<li>${esc(t)}</li>`).join("");
+};
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>pick(c.dataset.r)));
+pick("main");
+const ms=$("mapscroll");requestAnimationFrame(()=>{ms.scrollLeft=(ms.scrollWidth-ms.clientWidth)*.45});
+
+/* vote */
+const form=$("vform");
+let voted=null;try{voted=localStorage.getItem("bubsVote")}catch(e){}
+const showThanks=v=>{form.classList.add("hidden");$("vthanks").classList.remove("hidden");$("vtext").textContent=`Your vote for ${v} is in. Watch our Facebook page to see which flavor wins.`};
+if(voted)showThanks(voted);
+form.addEventListener("change",()=>{const o=$("fOther").checked;$("wiBox").classList.toggle("hidden",!o);$("writein").required=o});
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const fd=new FormData(form);
+  let choice=fd.get("flavor");if(choice==="Write-in")choice=(fd.get("write-in")||"").trim()||"your idea";
+  try{await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()})}catch(err){}
+  try{localStorage.setItem("bubsVote",choice)}catch(err){}
+  showThanks(choice);
+});
+}
+</script>
+</body>
+</html>
